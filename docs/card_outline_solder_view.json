@@ -1,0 +1,113 @@
+{
+ "view": "solder side (as scanned), x right, y down, mm; origin = top-left corner of board body",
+ "scale": {
+  "x_px_per_mm": 23.622,
+  "y_px_per_mm": 23.653,
+  "note": "y scale from ruler; x nominal 600 dpi"
+ },
+ "outline_mm": [
+  [
+   0.0,
+   0.36
+  ],
+  [
+   15.24,
+   0.36
+  ],
+  [
+   15.24,
+   0.0
+  ],
+  [
+   89.53,
+   0.0
+  ],
+  [
+   89.53,
+   13.3
+  ],
+  [
+   103.67,
+   13.3
+  ],
+  [
+   103.67,
+   46.02
+  ],
+  [
+   89.07,
+   46.02
+  ],
+  [
+   89.07,
+   142.01
+  ],
+  [
+   60.96,
+   142.01
+  ],
+  [
+   60.96,
+   142.88
+  ],
+  [
+   11.3,
+   142.88
+  ],
+  [
+   11.3,
+   129.33
+  ],
+  [
+   10.58,
+   129.33
+  ],
+  [
+   10.58,
+   113.05
+  ],
+  [
+   0.0,
+   113.05
+  ]
+ ],
+ "fingers": {
+  "count": 12,
+  "center_y_mm": [
+   15.62,
+   18.18,
+   20.74,
+   23.27,
+   25.81,
+   28.33,
+   30.88,
+   33.42,
+   35.96,
+   38.54,
+   41.07,
+   43.59
+  ],
+  "pitch_mm": 2.542,
+  "width_mm_approx": 1.35,
+  "x_start_mm": 96.82,
+  "tab_end_x_mm": 103.67,
+  "position_1": "finger closest to the board's top edge in this view (y smallest) -- TO VERIFY"
+ },
+ "holes": [
+  {
+   "what": "plated mounting hole with ~6.7 mm pad",
+   "center_mm": [
+    82.78,
+    110.24
+   ],
+   "drill_mm_approx": "3.2-3.5"
+  },
+  {
+   "what": "dark ~2 mm spot near top-left corner; NOT see-through in the scan (hole? ink mark?) -- TO VERIFY",
+   "center_mm": [
+    5.11,
+    5.31
+   ]
+  }
+ ]
+}

@@ -1,0 +1,4 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "compaq_modem") (type "KiCad") (uri "${KIPRJMOD}/compaq_modem.pretty") (options "") (descr "Compaq P3 modem card"))
+)

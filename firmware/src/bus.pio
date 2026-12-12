@@ -1,0 +1,74 @@
+; Modem-slot bus interface (Compaq Portable III WiFi modem card, schematic rev A).
+;
+; Pins (all through the 74LS245 buffers on the card):
+;   GP0-7  D0-7      data, via U1 (U1 is enabled by /CS in hardware)
+;   GP8-10 SA0-2     register select
+;   GP11   /CS       slot chip select (active low)
+;   GP12   /IOR      read strobe (active low)
+;   GP13   /IOW      write strobe (active low)
+;   GP15   DATA_DIR  U1 direction: 1 = bus->Pico (default, pulled up), 0 = Pico->bus
+;
+; Reads never wait for the CPU: bus_read turns the register number into an address
+; in an 8-byte table, a DMA channel copies table[reg] back into the TX FIFO, and
+; core 1 keeps that table up to date. bus_rdmon tells core 1 which register was read
+; so it can apply the side effects (RBR pop, IIR/LSR/MSR clear-on-read).
+
+.define PUBLIC PIN_D0    0
+.define PUBLIC PIN_A0    8
+.define PUBLIC PIN_CS    11
+.define PUBLIC PIN_IOR   12
+.define PUBLIC PIN_IOW   13
+.define PUBLIC PIN_RESET 14
+.define PUBLIC PIN_DIR   15
+
+; ---------------------------------------------------------------- register read
+; X = (table address) >> 3, loaded once at start-up.
+; in_base = PIN_A0, shift left, no autopush. out_base = PIN_D0 (8 pins), shift right.
+; side-set base = PIN_DIR. jmp pin = PIN_CS.
+.program bus_read
+.side_set 1 opt
+.wrap_target
+idle:
+    wait 1 gpio PIN_IOR
+    wait 0 gpio PIN_IOR
+    jmp pin idle                ; /CS high: not our register
+    mov isr, x
+    in pins, 3                  ; ISR = table address + register number
+    push block                  ; -> DMA -> table[reg] -> TX FIFO
+    pull block
+    out pins, 8
+    mov osr, ~null
+    out pindirs, 8      side 0  ; drive D0-7 and turn U1 around (Pico -> bus)
+    wait 1 gpio PIN_IOR         ; end of the read cycle
+    mov osr, null
+    out pindirs, 8      side 1  ; release D0-7, U1 back to bus -> Pico
+.wrap
+
+; ---------------------------------------------------------------- read monitor
+; Same trigger as bus_read; pushes the register number for core 1.
+; in_base = PIN_A0, shift left, autopush at 3 bits. jmp pin = PIN_CS.
+.program bus_rdmon
+.wrap_target
+top:
+    wait 1 gpio PIN_IOR
+    wait 0 gpio PIN_IOR
+    jmp pin top
+    in pins, 3
+.wrap
+
+; ---------------------------------------------------------------- register write
+; Samples D0-7, SA0-2 and /CS over and over while /IOW is low, then pushes the
+; last sample when /IOW rises (an 8250 latches on the rising edge too).
+; Bit 11 of the pushed word is /CS: core 1 ignores samples with it set.
+; in_base = PIN_D0, shift left, no autopush. jmp pin = PIN_IOW. RX FIFO joined.
+.program bus_write
+start:
+    wait 0 gpio PIN_CS
+    wait 0 gpio PIN_IOW
+.wrap_target
+    in pins, 12
+    jmp pin done
+.wrap
+done:
+    push noblock
+    jmp start

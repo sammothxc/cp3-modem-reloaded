@@ -1,0 +1,28 @@
+# Build output (firmware, Arduino sketch, KiCad renders/reports)
+build/
+__pycache__/
+*.pyc
+
+# Host test binaries (built by firmware/test/Makefile)
+firmware/test/test_uart8250
+firmware/test/test_modem
+firmware/test/test_nat
+
+# KiCad per-user state, caches, locks, backups
+*.kicad_prl
+fp-info-cache
+*.lck
+*-backups/
+_autosave-*
+\#auto_saved_files\#
+*.kicad_pcb-bak
+*.kicad_sch-bak
+# stray log a KiCad plugin writes with a Windows-style name
+*kleplace.log
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+*~
+*.swp
