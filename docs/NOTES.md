@@ -1062,5 +1062,14 @@ Cheap extra checks before that:
   - Fab output: hardware/build/fab/ and build/cp3-modem-reloaded-revA-gerbers.zip. Outline
     99.5 × 99.5 mm. PTH drills: 0.35 mm ×71 (vias), 0.8 ×74, 1.0 ×76, 1.1 ×2 (D1), 2.2 ×4 (M2).
     No NPTH.
-  - 1:1 print check sheet: hardware/build/print_1to1_top.pdf (A4, print at 100% / actual size).
+  - 1:1 print check sheet: hardware/build/print_1to1_top.pdf, outlines only to save ink (board
+    edge, F.Fab part outlines, pad outlines and holes). Page set to US Letter (the A4 sheet got
+    shrunk by "fit to page").
+    `kicad-cli pcb export pdf --layers Edge.Cuts,F.Fab --sketch-pads-on-fab-layers --drill-shape-opt 2 --mode-single --black-and-white`
+  - **The user's printer prints slightly under 1:1.** Check the print against known distances: M2
+    hole centres 92.5 mm across and 78.0 mm down, finger A1→A12 centres 27.94 mm. Then print at
+    100 × true ÷ measured %.
   - Backups: build/freerouted_backup.kicad_pcb (straight from Freerouting).
+- **2026-12-11**: Silkscreen "v1" → **"Rev A, 12-11-2026"**, to match the schematic and docs (lettered
+  revisions for boards, version numbers for firmware). DRC + parity still clean. Fab zip regenerated:
+  hardware/build/cp3-modem-reloaded-revA-gerbers.zip (outline 99.50 × 99.50 mm). **Sent to the fab.**
