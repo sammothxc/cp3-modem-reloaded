@@ -1073,3 +1073,7 @@ Cheap extra checks before that:
 - **2026-12-11**: Silkscreen "v1" → **"Rev A, 12-11-2026"**, to match the schematic and docs (lettered
   revisions for boards, version numbers for firmware). DRC + parity still clean. Fab zip regenerated:
   hardware/build/cp3-modem-reloaded-revA-gerbers.zip (outline 99.50 × 99.50 mm). **Sent to the fab.**
+- **2026-12-11**: **Rev A ordered from PCBWay** (in review). 5 pcs, 100 × 100 mm, 2 layers, FR-4 TG150,
+  1.6 mm, 1 oz, red mask / white silk, edge connector with 45° bevel, tented vias, paid to remove the
+  order number (no "WayWayWay" marker needed). Shipping DHL. Quote before review: $5 boards + $26.55
+  shipping (final price after PCBWay's review; the edge connector/bevel may add to it).
