@@ -1077,3 +1077,11 @@ Cheap extra checks before that:
   1.6 mm, 1 oz, red mask / white silk, edge connector with 45° bevel, tented vias, paid to remove the
   order number (no "WayWayWay" marker needed). Shipping DHL. Quote before review: $5 boards + $26.55
   shipping (final price after PCBWay's review; the edge connector/bevel may add to it).
+- **2026-12-12**: PCBWay engineering question (order W927546AS1M5): the Gerbers have soldermask
+  bridges between the edge fingers, which flake off on insertion. **Answer: option B**, a full
+  mask opening over the finger area out to the board edge, no bridges, and mask kept on the traces
+  above the fingers. Checked: no copper between the fingers (no pour on the tab). Each finger's trace
+  jogs ≤ 0.4 mm above the finger top, and BUS_D1 has a via 0.6 mm above it. Exposing those would
+  only bare the finger's own net.
+  - Rev B: in the J1 footprint, make one mask opening over the whole finger row (to the edge)
+    instead of a per-pad opening. Also start the jogs/vias ≥ 1 mm above the finger tops.
