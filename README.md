@@ -3,16 +3,12 @@ Drop in SLIP-to-Wifi Modem Card for the Compaq Portable 3
 
 A replacement for the Compaq Portable III's internal modem card. It plugs into the
 original modem slot, looks like the original card's serial port to the PC, and
-talks to the outside world over WiFi:
+talks to the outside world over WiFi with 2 modes:
 
-- **SLIP gateway**: ELKS (and other SLIP stacks) get real TCP/IP networking. The
+1. SLIP gateway: ELKS (and other SLIP stacks) get real TCP/IP networking. The
   card NATs the SLIP link onto WiFi and answers DHCP, ping and DNS on the link.
-- **"Dial" a host**: `ATDT bbs.example.com:23` opens a TCP/telnet connection,
+2. "Dialing" a host: `ATDT bbs.example.com:23` opens a TCP/telnet connection,
   for terminal programs and BBSes.
-- Hayes-style AT commands. `ATI0`–`ATI7` answer like the original card.
-
-**Status:** schematic done and verified, PCB placed (routing next), firmware
-written and host-tested. Nothing has run on real hardware yet.
 
 ## How it works
 
@@ -21,13 +17,13 @@ The modem slot carries a pre-decoded 8250 UART bus: D0–7, SA0–2, /CS, /IOR,
 original Hayes card; see `docs/NOTES.md`.
 
 ```
-modem slot ── 3x 74LS245 ── Raspberry Pi Pico 2 W ── WiFi
+modem slot -> 3x 74LS245 -> Raspberry Pi Pico 2 W -> WiFi
  (5V bus)      (buffers)     PIO + DMA: answer bus cycles
                              core 1: 8250/16550 UART model (RAM only)
                              core 0: AT commands, SLIP/NAT, TCP (lwIP)
 ```
 
-All parts are through-hole. The Pico must be a **Pico 2 W** (RP2350, 5V-tolerant
+All parts are through-hole. The Pico must be a Pico 2W (RP2350, 5V-tolerant
 GPIO). An RP2040 Pico W will be damaged.
 
 ## Repository
