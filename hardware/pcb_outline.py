@@ -61,7 +61,8 @@ def main():
         b.Remove(d)
         removed.append(d)
     for z in list(b.Zones()):
-        if z.GetIsRuleArea() and z.GetZoneName().startswith('Antenna'):
+        # 'Finger tab: no pour' is removed for good: the Specctra export makes it a full keep-out
+        if z.GetIsRuleArea() and z.GetZoneName().startswith(('Antenna', 'Finger tab')):
             b.Remove(z)
             removed.append(z)
     for fp in list(b.GetFootprints()):

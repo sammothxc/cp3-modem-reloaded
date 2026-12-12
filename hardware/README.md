@@ -10,18 +10,43 @@ Every part is through-hole.
   pin against `expected_netlist.json`. It also runs ERC.
   Last result: 168 pins OK. ERC shows 8 warnings, all intentional:
   unused 74LS245 inputs (U2 A7, U3 A1–A7) are tied to GND.
-- `compaq_p3_modem_card.kicad_pcb`: the board. **Placement is done by hand in
-  KiCad**. Board: 99.5 × 99.5 mm including the finger tab (under the fab's
-  100 × 100 mm price break), 2 layers, 1.6 mm.
+- `compaq_p3_modem_card.kicad_pcb`: the board, **placed by hand in KiCad and
+  routed with Freerouting**. 99.5 × 99.5 mm including the finger tab (under the
+  fab's 100 × 100 mm price break), 2 layers, 1.6 mm. DRC + schematic parity: clean
+  (only the U4 "differs from library" warning).
 - `pcb_outline.py`: redraws the outline, the four M2 corner holes and the Pico
   antenna keep-outs on the saved board, without moving parts.
 - `snap_grid.py`: nudges parts onto the 0.635 mm routing grid (≤ 0.32 mm moves).
+- `silk_art.py`: puts `silkscreen-art.svg` on the top silkscreen (1.82×, between
+  D1 and the right edge). Inkscape turns its text into outlines, so the fonts
+  (Retronoid, Xcelsion Chrome Italic) must be installed. `--side back` mirrors it
+  onto the solder side.
+- `finish_pcb.py`: after routing, adds the GND pours (card body only, not the
+  finger tab) and GND stitching vias on a 7.62 mm lattice, kept off the silkscreen.
 - `gen_pcb.py`: the original generator. `place` would overwrite the hand
   layout, so it refuses to run if the board exists.
-- `silkscreen-art.svg`: artwork for the solder-side silkscreen.
+
+Layout flow: move parts in KiCad, save and close → `snap_grid.py` →
+`pcb_outline.py` → `silk_art.py` → route with Freerouting in KiCad, save and
+close → `finish_pcb.py` → DRC.
+
+Don't add a rule area on the finger tab. KiCad's Specctra export (used for
+Freerouting) turns even a pour-only rule area into a full keep-out, and the
+fingers can't be reached.
+
+Fab files:
+
+```
+kicad-cli pcb export gerbers --layers F.Cu,B.Cu,F.Silkscreen,B.Silkscreen,F.Mask,B.Mask,Edge.Cuts \
+    --subtract-soldermask -o build/fab/ compaq_p3_modem_card.kicad_pcb
+kicad-cli pcb export drill --format excellon --excellon-separate-th -o build/fab/ compaq_p3_modem_card.kicad_pcb
+```
+
+Order: 2 layers, 1.6 mm FR4, 1 oz, ENIG preferred for the edge fingers (HASL
+works), 45° bevel on the finger edge optional. Smallest drill 0.35 mm (vias).
 - `compaq_modem.kicad_sym` / `compaq_modem.pretty/`: the project library (slot
   card-edge symbol and footprint).
-- `build/`: schematic PDF/PNG, netlist, ERC report.
+- `build/`: schematic PDF/PNG, netlist, ERC/DRC reports, renders, `fab/` Gerbers + drill files.
 
 ```
 python3 -I gen_schematic.py && python3 -I verify_schematic.py

@@ -195,7 +195,10 @@ def write_project_rules():
         '(rule "Edge fingers run to the board edge"\n'
         '  (constraint edge_clearance (min 0mm))\n'
         '  (severity ignore)\n'
-        '  (condition "A.memberOfFootprint(\'J1\') || B.memberOfFootprint(\'J1\')"))\n')
+        '  (condition "A.memberOfFootprint(\'J1\') || B.memberOfFootprint(\'J1\')"))\n'
+        '(rule "THT GND pads: one spoke per layer is enough"\n'
+        '  (constraint min_resolved_spokes 1)\n'
+        '  (condition "A.Pad_Type == \'Through-hole\' && A.NetName == \'GND\'"))\n')
 
 
 # ---------------------------------------------------------------- build
@@ -236,9 +239,8 @@ def place():
               rule=('tracks', 'vias', 'pour'), name='Antenna keep-out')
     poly_zone(board, rect(ANT_X, PICO_Y - 17.78 - 3.0, W, PICO_Y + 3.0), both,
               rule=('vias', 'pour'), name='Antenna: no pour')
-    # no ground pour on the finger tab (between the contacts)
-    poly_zone(board, rect(TAB_X0 - 1, H - 0.5, TAB_X0 + TAB_W + 1, H + TAB_DEPTH + 1), both,
-              rule=('pour',), name='Finger tab: no pour')
+    # No rule area on the finger tab: KiCad's Specctra (Freerouting) export turns a pour-only
+    # rule area into a full keep-out, which walls off J1. The GND pours leave out the tab instead.
 
     j3 = board.FindFootprintByReference('J3')
     j3.Reference().SetPosition(pcbnew.VECTOR2I(MM(123.2), MM(25.6)))

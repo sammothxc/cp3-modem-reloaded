@@ -13,7 +13,7 @@ G = pcbnew.FromMM(0.635)
 
 b = pcbnew.LoadBoard(PCB)
 for fp in b.GetFootprints():
-    if fp.GetReference() == 'J1':
+    if fp.GetReference() == 'J1' or fp.GetReference().startswith('H'):  # fingers fixed by the tab; holes by the edges
         continue
     p1 = sorted(fp.Pads(), key=lambda p: (len(p.GetNumber()), p.GetNumber()))[0].GetPosition()
     dx = round(p1.x / G) * G - p1.x

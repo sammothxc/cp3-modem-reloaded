@@ -1006,3 +1006,61 @@ Cheap extra checks before that:
   - pcb_outline.py restored the antenna keep-outs.
   - DRC + schematic parity: clean (only the U4 "differs from library" warning).
   - Backup of the user's layout as saved: build/compaq_p3_modem_card.user_layout2_backup.kicad_pcb
+- **2026-12-11**: **Four M2 mounting holes** (user: the card is smaller than the OEM one, so it'll
+  sit in 3D-printed brackets).
+  - H1–H4 are MountingHole_2.2mm_M2_Pad (plated, tied to GND), 3.5 mm in from each corner of the
+    body. They're in the schematic (excluded from the BOM). pcb_outline.py places them, and
+    snap_grid.py leaves them alone.
+  - The URL text on the front silkscreen moved 4.5 mm right to clear H1.
+- **2026-12-11**: **Back-side silkscreen art** from the user's `hardware/silkscreen-art.svg`
+  ("COMPAQ PORTABLE III MODEM" in Retronoid over "RELOADED" in Xcelsion Chrome Italic).
+  - `hardware/silk_art.py` turns the SVG's text into outlines with Inkscape (both fonts must be
+    installed), flattens the curves, mirrors the result so it reads right from the back, and
+    places filled polygons on B.Silkscreen in a group called "back-art". Re-running replaces it.
+  - Placed at 1.6× (63.3 × 9.1 mm), centred at card (61.4, 73.3): the empty strip between the
+    resistors/diode and J2. At 1.0× about 23% of the art is thinner than a typical 0.15 mm
+    minimum silkscreen line; at 1.6× it's about 10% (mostly RELOADED's chrome stripes, which may
+    print slightly broken).
+- **2026-12-11**: **Repo set up**: github.com/sammothxc/cp3-modem-reloaded (MIT).
+  - Layout: `firmware/`, `hardware/` (was hardware/modem-card), `docs/` (these notes, the scan
+    and outline, the Mega probe sketch). The edge-adapter idea was dropped.
+  - The raw bench logs were dropped (user: good docs are enough). Their results are in the
+    **Reference values** table near the top, so others can compare their own card.
+  - First commit c779e59 pushed.
+- **2026-12-11**: The user moved some parts again (U3 now left of U1, C1–C3 under the 245s,
+  R1/R2/D1 in a row). snap_grid.py re-snapped them; pcb_outline.py restored the holes and
+  keep-outs. DRC + parity clean before routing. Pre-routing backup:
+  hardware/build/pre_route_backup.kicad_pcb.
+- **2026-12-11**: **Logo moved to the top silkscreen** (user had cleared a spot on top for it,
+  between R1/R2/D1 and J2). silk_art.py now defaults to the front, unmirrored, 1.6×, centred at
+  card (61.4, 73.3); `--side back` still works. DRC + parity clean, 117 unrouted connections.
+  - Then scaled up to **1.75× (69.2 × 9.9 mm), centred at card (63.6, 73.3)**: the widest that
+    fits between D1 and the right edge with about 1 mm to spare on each side.
+  - The user then moved R1/R2/D1 2.7 mm left (re-snapped to the grid), and the logo grew to
+    **1.82× (72.0 × 10.3 mm), centred at card (62.41, 73.3)**. About 8% of it is thinner than
+    0.15 mm (the chrome stripes in RELOADED).
+- **2026-12-11**: **Routing: the user will run Freerouting from KiCad.** My own maze router
+  reached 46–49 of 51 nets per pass but didn't converge without rip-up-and-reroute (deleted). After Freerouting, I add the GND pours + stitching vias, run DRC,
+  and export Gerbers.
+- **2026-12-11**: **Freerouting couldn't reach the fingers.** The "Finger tab: no pour" rule area
+  (meant only to keep the GND pour off the tab) is exported by KiCad's Specctra DSN writer as a
+  full keep-out on both layers, so all 24 J1 fingers were walled off. Fix: no rule area on the
+  tab. gen_pcb.py no longer makes it, pcb_outline.py deletes it, and the GND pours will be drawn
+  to leave out the tab. (The antenna areas export correctly: a keep-out and a via keep-out.)
+- **2026-12-11**: **Board routed** (Freerouting, run by the user in KiCad).
+  - 448 track segments (320 at 0.3 mm signal, 128 at 0.6 mm power), 30 vias, 0 unconnected.
+  - One clearance nick: a /PD7 bend on B.Cu came 0.2479 mm from U4 pin 8's chamfered GND pad
+    (rule 0.25). That bend was moved 0.05 mm.
+  - finish_pcb.py: GND pours on both layers over the card body (not the finger tab), 41
+    stitching vias on a 7.62 mm lattice (kept off the silkscreen).
+  - Two "starved thermal" errors (J2 pin 23, U4 pin 28 on the back pour: only 1 of 4 spokes).
+    Both pads also connect fully on the front pour, so a DRC rule now accepts 1 spoke on
+    through-hole GND pads. KiCad needs `(constraint min_resolved_spokes 1)`; the `(min 1)`
+    form made it silently ignore the whole .kicad_dru (the finger edge-clearance errors came
+    back).
+  - **DRC + schematic parity: clean**, apart from the U4 "differs from library" warning.
+  - Fab output: hardware/build/fab/ and build/cp3-modem-reloaded-revA-gerbers.zip. Outline
+    99.5 × 99.5 mm. PTH drills: 0.35 mm ×71 (vias), 0.8 ×74, 1.0 ×76, 1.1 ×2 (D1), 2.2 ×4 (M2).
+    No NPTH.
+  - 1:1 print check sheet: hardware/build/print_1to1_top.pdf (A4, print at 100% / actual size).
+  - Backups: build/freerouted_backup.kicad_pcb (straight from Freerouting).
