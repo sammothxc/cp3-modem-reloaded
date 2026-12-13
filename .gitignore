@@ -26,3 +26,6 @@ _autosave-*
 .DS_Store
 *~
 *.swp
+
+# Private project log (kept locally, not published)
+/NOTES.md

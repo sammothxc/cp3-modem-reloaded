@@ -2,7 +2,7 @@
 //
 // Dialling: ATDT host[:port] (default port 23), ATDSn for phonebook entry n.
 // SLIP gateway: AT+SLIP (or AT+SLIP=1 to start it automatically), see gateway.c / nat.c.
-// The original card's ATI0-ATI7 answers are reproduced (docs/NOTES.md, "Reference values").
+// The original card's ATI0-ATI7 answers are reproduced (docs/ORIGINAL_CARD.md, "Reference values").
 #include "modem.h"
 
 #include <ctype.h>

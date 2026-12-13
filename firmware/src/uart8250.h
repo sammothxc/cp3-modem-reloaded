@@ -9,7 +9,7 @@
 //   from_pc : bytes the PC wrote to THR (the modem / AT interpreter reads them)
 //
 // Behaviour matches the original card's Hayes VC2705 as measured on the bench
-// (docs/NOTES.md) when model = UART_MODEL_8250: no scratch register (reads 0xFF),
+// (docs/ORIGINAL_CARD.md) when model = UART_MODEL_8250: no scratch register (reads 0xFF),
 // IIR idle 0x01, LSR idle 0x60, IER bits 0-3, MCR bits 0-4, LSR bits 0-5 and
 // MSR bits 0-3 writable, IRQ gated by OUT2.
 #pragma once

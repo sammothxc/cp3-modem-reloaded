@@ -163,7 +163,7 @@ them and `traceroute` won't work; inbound IP fragments aren't passed on.
 
 ## Bench test before the PCB exists (Arduino Mega as the PC)
 
-The Mega sketch in `docs/vc2705_probe/` that decoded the original card can
+The Mega sketch `docs/vc2705_probe.ino` that decoded the original card can
 drive the Pico directly. Wire it through **1 kΩ resistors** (one per signal),
 with a common GND:
 
@@ -182,7 +182,7 @@ with a common GND:
 - In the USB terminal, `AT+UART=8250` makes the register map identical to the
   original card.
 - On the Mega, run `k` (known roles), `m` (map), `q` (IRQ test), `a` (AT
-  test) and `t` (terminal). The results should match the reference values in `docs/NOTES.md`,
+  test) and `t` (terminal). The results should match the reference values in `docs/ORIGINAL_CARD.md`,
   except MSR (0xB0 instead of 0xF0).
 - This checks the logic, not the timing (the Mega's strobes take
   microseconds).

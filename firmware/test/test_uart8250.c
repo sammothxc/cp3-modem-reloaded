@@ -1,5 +1,5 @@
 // Host tests for the UART model. Expected values come from the bench run against
-// the original card's VC2705 (docs/NOTES.md, "Reference values") where noted.
+// the original card's VC2705 (docs/ORIGINAL_CARD.md, "Reference values") where noted.
 #include <stdio.h>
 #include <stdlib.h>
 

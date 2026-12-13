@@ -6,7 +6,7 @@
  *
  * Board:   Arduino Mega 2560
  * Serial:  115200 baud. Any line ending works.
- * Wiring:  see docs/NOTES.md, "Bench-test wiring". The card is OUT of the Compaq
+ * Wiring:  see docs/ORIGINAL_CARD.md, "Checking your own card". The card is OUT of the Compaq
  *          and powered from the Mega's 5V/GND, with series resistors on every
  *          signal lead.
  *
@@ -37,7 +37,7 @@
 #include <string.h>
 
 // ---------------------------------------------------------------------------
-// Wiring (must match docs/NOTES.md)
+// Wiring (must match docs/ORIGINAL_CARD.md)
 // ---------------------------------------------------------------------------
 const uint8_t DATA_PINS[8] = {22, 23, 24, 25, 26, 27, 28, 29};
 const uint8_t DATA_VC[8]   = {16, 17, 18, 19, 21, 22, 23, 24};

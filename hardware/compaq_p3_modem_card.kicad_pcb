@@ -10378,7 +10378,7 @@
 		(layer "Edge.Cuts")
 		(uuid "df717f75-94b6-4f4d-a5f4-92f320be664e")
 	)
-	(gr_text "by sammothxc"
+	(gr_text "by sammothxc, 2026"
 		(at 123.825 128.5875 0)
 		(layer "F.SilkS")
 		(uuid "4b3c4ff8-b148-4489-9d75-42eb8d0d3e1c")
@@ -10402,7 +10402,7 @@
 			(justify left bottom)
 		)
 	)
-	(gr_text "Rev A, 12-11-2026"
+	(gr_text "Rev B, 12-11-2026"
 		(at 123.825 133.35 0)
 		(layer "F.SilkS")
 		(uuid "96a01420-aff8-45e4-81da-cc1e4c193f5f")

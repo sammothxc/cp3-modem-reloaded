@@ -11443,7 +11443,7 @@
 			)
 		)
 	)
-	(text "Compaq Portable III WiFi modem card. Rev A, 2026-12-11.\nBus side: 5V TTL from the modem slot (pre-decoded 8250 bus, see docs/NOTES.md)."
+	(text "Compaq Portable III WiFi modem card. Rev A, 2026-12-11.\nBus side: 5V TTL from the modem slot (pre-decoded 8250 bus, see docs/ORIGINAL_CARD.md)."
 		(exclude_from_sim no)
 		(at 264.16 160.02 0)
 		(effects
