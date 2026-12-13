@@ -10,6 +10,7 @@ talks to the outside world over WiFi with 2 modes:
 2. "Dialing" a host: `ATDT bbs.example.com:23` opens a TCP/telnet connection,
   for terminal programs and BBSes.
 
+
 ## How it works
 
 The modem slot carries a pre-decoded 8250 UART bus: D0–7, SA0–2, /CS, /IOR,
@@ -26,13 +27,6 @@ modem slot -> 3x 74LS245 -> Raspberry Pi Pico 2 W -> WiFi
 All parts are through-hole. The Pico must be a Pico 2W (RP2350, 5V-tolerant
 GPIO). An RP2040 Pico W will be damaged.
 
-## Repository
-
-| Folder | What's in it |
-|---|---|
-| `firmware/` | Pico 2 W firmware (Pico SDK 2.2), host unit tests, PIO bus simulator. See `firmware/README.md` |
-| `hardware/` | KiCad 9 project for the card: schematic, PCB, project library. Open `compaq_p3_modem_card.kicad_pro` in KiCad 9. See `hardware/README.md` |
-| `docs/` | `ORIGINAL_CARD.md` (slot pinout, the original card's reference values, how to check your own card), the Arduino Mega sketch used to probe it, and a 600 DPI scan of the original card |
 
 ## Building
 
@@ -46,6 +40,7 @@ make -C test              # host unit tests
 ```
 
 Hardware: open `hardware/compaq_p3_modem_card.kicad_pro` in KiCad 9.
+
 
 ## License
 
