@@ -1,5 +1,6 @@
 # Hardware
 
+## Main PCB Components
 | Block | Part | Job |
 | --- | --- | --- |
 | J1 | card-edge fingers | modem slot: pre-decoded 8250 bus (see docs/ORIGINAL_CARD.md for the pinout) |
